@@ -4,11 +4,13 @@ import renderNodeToOutput, {
 } from './render-node-to-output.js';
 import Output from './output.js';
 import {type DOMElement} from './dom.js';
+import {type CursorPosition} from './cursor-helpers.js';
 
 type Result = {
 	output: string;
 	outputHeight: number;
 	staticOutput: string;
+	cursorPosition?: CursorPosition;
 };
 
 const getVisibleStaticNode = (
@@ -96,7 +98,7 @@ const renderer = (
 			height: node.yogaNode.getComputedHeight(),
 		});
 
-		renderNodeToOutput(node, output, {
+		const effects = renderNodeToOutput(node, output, {
 			skipStaticElements: true,
 		});
 
@@ -109,6 +111,7 @@ const renderer = (
 			output: generatedOutput,
 			outputHeight,
 			staticOutput,
+			cursorPosition: effects?.cursorPosition,
 		};
 	}
 
