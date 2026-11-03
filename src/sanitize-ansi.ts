@@ -1,4 +1,4 @@
-import {hasAnsiControlCharacters, tokenizeAnsi} from './ansi-tokenizer.js';
+import {hasAnsiControlCharacters, iterateAnsiTokens} from './ansi-tokenizer.js';
 
 const sgrParametersRegex = /^[\d:;]*$/;
 // ESC, CAN, SUB or a C1 control inside the parameters or URI ends the OSC in the terminal, so whatever follows would run as its own escape sequence. The other C0 controls and DEL do not end it, but Ink counts a line feed in the URI as a row, a tab in it is expanded into spaces, `wrap-ansi` wraps through a hyperlink that contains any other of them, and the incremental writer splits the frame at a line feed inside it. So a hyperlink with any control character in its parameters or URI is dropped and its text is kept.
@@ -57,7 +57,7 @@ const sanitizeAnsi = (text: string): string => {
 	let output = '';
 	let pendingStyles = '';
 
-	for (const token of tokenizeAnsi(text)) {
+	for (const {token} of iterateAnsiTokens(text)) {
 		if (token.type === 'text') {
 			const value = token.value.replaceAll(controlCharactersRegex, '');
 			const marks = leadingMarksRegex.exec(value)?.[0] ?? '';
