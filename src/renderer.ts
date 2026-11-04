@@ -107,11 +107,19 @@ const renderer = (
 			: '';
 		const {output: generatedOutput, height: outputHeight} = output.get();
 
+		const cursor = effects?.cursorPosition;
+		const isCursorInFrame =
+			cursor !== undefined &&
+			cursor.x >= 0 &&
+			cursor.x <= output.width &&
+			cursor.y >= 0 &&
+			(cursor.y < outputHeight || (outputHeight === 0 && cursor.y === 0));
+
 		return {
 			output: generatedOutput,
 			outputHeight,
 			staticOutput,
-			cursorPosition: effects?.cursorPosition,
+			cursorPosition: isCursorInFrame ? cursor : undefined,
 		};
 	}
 
